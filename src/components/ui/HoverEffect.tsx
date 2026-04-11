@@ -27,6 +27,8 @@ export const HoverEffect = ({
         <a
           href={item?.link || "#"}
           key={item?.link || idx}
+          target="_blank"
+          rel="noreferrer"
           className="relative group  block p-2 h-full"
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}

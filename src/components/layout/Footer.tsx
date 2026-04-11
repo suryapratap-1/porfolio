@@ -14,10 +14,10 @@ export const Footer: React.FC = () => {
         
         <div className="flex flex-col items-center md:items-end gap-4">
           <div className="flex gap-6">
-            <a href={portfolioData.personalInfo.github} target="_blank" rel="noreferrer" className="text-sm font-sans font-medium text-zinc-500 hover:text-white transition-colors">
+            <a href={portfolioData.personalInfo.github} target="_blank" rel="noopener noreferrer" className="text-sm font-sans font-medium text-zinc-500 hover:text-white transition-colors">
               GitHub
             </a>
-            <a href={portfolioData.personalInfo.linkedin} target="_blank" rel="noreferrer" className="text-sm font-sans font-medium text-zinc-500 hover:text-white transition-colors">
+            <a href={portfolioData.personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="text-sm font-sans font-medium text-zinc-500 hover:text-white transition-colors">
               LinkedIn
             </a>
           </div>

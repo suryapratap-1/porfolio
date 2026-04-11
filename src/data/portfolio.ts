@@ -6,8 +6,8 @@ export const personalInfo: PersonalInfo = {
   tagline: "I build systems that scale — from microservices to cloud infrastructure.",
   location: "Bhubaneswar, India",
   email: "suryapratap0765@gmail.com",
-  github: "github.com/suryapratap-1",
-  linkedin: "linkedin.com/in/suryapratapdas",
+  github: "https://github.com/suryapratap-1",
+  linkedin: "https://linkedin.com/in/suryapratapdas",
   availableForFreelance: true,
 };
 

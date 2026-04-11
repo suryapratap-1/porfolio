@@ -65,8 +65,9 @@ export const Projects: React.FC = () => {
                       <CardItem
                         translateZ={20}
                         as="a"
-                        href={project.github}
-                        target="__blank"
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
                         className="px-4 py-2 rounded-xl text-xs font-normal text-white"
                       >
                         Try now →
@@ -74,7 +75,9 @@ export const Projects: React.FC = () => {
                       <CardItem
                         translateZ={20}
                         as="a"
-                        href={project.live}
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
                         className="px-4 py-2 rounded-xl bg-white text-black text-xs font-bold"
                       >
                         Code
