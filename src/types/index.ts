@@ -25,6 +25,7 @@ export interface PersonalInfo {
   email: string;
   github: string;
   linkedin: string;
+  twitter: string;
   resumeUrl: string;
   availableForFreelance: boolean;
 }

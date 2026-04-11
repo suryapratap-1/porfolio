@@ -20,6 +20,9 @@ export const Footer: React.FC = () => {
             <a href={portfolioData.personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="text-sm font-sans font-medium text-zinc-500 hover:text-white transition-colors">
               LinkedIn
             </a>
+            <a href={portfolioData.personalInfo.twitter} target="_blank" rel="noopener noreferrer" className="text-sm font-sans font-medium text-zinc-500 hover:text-white transition-colors">
+              Twitter
+            </a>
           </div>
           <p className="text-sm text-zinc-600 font-sans font-medium">
             &copy; {currentYear} • Built with React & Aceternity
