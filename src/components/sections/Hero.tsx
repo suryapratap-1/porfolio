@@ -56,7 +56,9 @@ export const Hero: React.FC = () => {
             {portfolioData.hero.ctaPrimary}
           </Link>
           <a
-            href="#"
+            href={portfolioData.personalInfo.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-8 py-4 bg-black text-white font-semibold rounded-full border border-white/20 hover:bg-white/10 transition-all duration-300"
           >
             {portfolioData.hero.ctaSecondary}

@@ -8,6 +8,7 @@ export const personalInfo: PersonalInfo = {
   email: "suryapratap0765@gmail.com",
   github: "https://github.com/suryapratap-1",
   linkedin: "https://linkedin.com/in/suryapratapdas",
+  resumeUrl: "/cv/surya_pratap_das.pdf",
   availableForFreelance: true,
 };
 
