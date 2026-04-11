@@ -7,12 +7,11 @@ interface GlowCardProps extends HTMLMotionProps<"div"> {
   className?: string;
 }
 
-export const GlowCard: React.FC<GlowCardProps> = ({ 
+export const GlowCard = ({ 
   children, 
-  glowColor = '#000000', 
   className = '',
   ...props 
-}) => {
+}: GlowCardProps) => {
   return (
     <motion.div
       whileHover={{

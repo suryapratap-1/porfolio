@@ -1,5 +1,12 @@
 import { cn } from "../../utils/cn";
-import React from "react";
+import { useState, useEffect } from "react";
+
+interface MeteorStyle {
+  top: number;
+  left: string;
+  animationDelay: string;
+  animationDuration: string;
+}
 
 export const Meteors = ({
   number,
@@ -8,10 +15,25 @@ export const Meteors = ({
   number?: number;
   className?: string;
 }) => {
-  const meteors = new Array(number || 20).fill(true);
+  const [meteorStyles, setMeteorStyles] = useState<MeteorStyle[]>([]);
+
+  useEffect(() => {
+    const animationFrame = requestAnimationFrame(() => {
+      const num = number || 20;
+      const styles = new Array(num).fill(0).map(() => ({
+        top: 0,
+        left: Math.floor(Math.random() * (400 - -400) + -400) + "px",
+        animationDelay: Math.random() * (0.8 - 0.2) + 0.2 + "s",
+        animationDuration: Math.floor(Math.random() * (10 - 2) + 2) + "s",
+      }));
+      setMeteorStyles(styles);
+    });
+    return () => cancelAnimationFrame(animationFrame);
+  }, [number]);
+
   return (
     <>
-      {meteors.map((el, idx) => (
+      {meteorStyles.map((style, idx) => (
         <span
           key={"meteor" + idx}
           className={cn(
@@ -19,12 +41,7 @@ export const Meteors = ({
             "before:content-[''] before:absolute before:top-1/2 before:transform before:-translate-y-[50%] before:w-[50px] before:h-[1px] before:bg-gradient-to-r before:from-[#64748b] before:to-transparent",
             className
           )}
-          style={{
-            top: 0,
-            left: Math.floor(Math.random() * (400 - -400) + -400) + "px",
-            animationDelay: Math.random() * (0.8 - 0.2) + 0.2 + "s",
-            animationDuration: Math.floor(Math.random() * (10 - 2) + 2) + "s",
-          }}
+          style={style}
         ></span>
       ))}
     </>

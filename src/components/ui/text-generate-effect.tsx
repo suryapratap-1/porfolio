@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { motion, stagger, useAnimate } from "framer-motion";
 import { cn } from "../../utils/cn";
-import React from 'react';
 
 export const TextGenerateEffect = ({
   words,
@@ -15,7 +14,7 @@ export const TextGenerateEffect = ({
   duration?: number;
 }) => {
   const [scope, animate] = useAnimate();
-  let wordsArray = words.split(" ");
+  const wordsArray = words.split(" ");
   
   useEffect(() => {
     animate(
@@ -29,7 +28,7 @@ export const TextGenerateEffect = ({
         delay: stagger(0.2),
       }
     );
-  }, [scope.current]);
+  }, [scope, animate, filter, duration]);
 
   const renderWords = () => {
     return (

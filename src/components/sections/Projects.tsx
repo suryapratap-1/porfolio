@@ -1,4 +1,3 @@
-import React from 'react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { portfolioData } from '../../data/portfolio';
 import { HoverEffect } from '../ui/HoverEffect';
@@ -17,9 +16,9 @@ export const Projects: React.FC = () => {
           {featured.map((project, idx) => (
             <div 
               key={project.id}
-              className={`flex flex-col relative ${idx % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-0 lg:gap-16 lg:items-center`}
+              className={`flex flex-col relative ${idx % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-0 lg:gap-16 lg:items-center`}
             >
-              <div className={`w-full lg:w-1/2 relative z-10 ${idx % 2 !== 0 ? 'lg:pl-8' : 'lg:pr-8'}`}>
+              <div className={`w-full lg:w-1/2 relative z-10 ${idx % 2 === 0 ? 'lg:pr-8' : 'lg:pl-8'}`}>
                 <span className="font-mono text-zinc-500 text-sm mb-3 block">{project.type}</span>
                 <h3 className="text-4xl font-bold text-white mb-6 tracking-tight">{project.title}</h3>
                 

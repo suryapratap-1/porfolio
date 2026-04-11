@@ -1,6 +1,6 @@
 import { cn } from "../../utils/cn";
 import { AnimatePresence, motion } from "framer-motion";
-import React, { useState } from "react";
+import { useState } from "react";
 
 export const HoverEffect = ({
   items,
@@ -14,7 +14,7 @@ export const HoverEffect = ({
   }[];
   className?: string;
 }) => {
-  let [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
     <div
@@ -25,18 +25,18 @@ export const HoverEffect = ({
     >
       {items.map((item, idx) => (
         <a
-          href={item?.link || "#"}
-          key={item?.link || idx}
+          href={item.link}
+          key={item?.link}
           target="_blank"
           rel="noreferrer"
-          className="relative group  block p-2 h-full"
+          className="relative group  block p-2 h-full w-full"
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}
         >
           <AnimatePresence>
             {hoveredIndex === idx && (
               <motion.span
-                className="absolute inset-0 h-full w-full bg-neutral-800/[0.8] block  rounded-3xl"
+                className="absolute inset-0 h-full w-full bg-zinc-800/[0.8] block rounded-3xl"
                 layoutId="hoverBackground"
                 initial={{ opacity: 0 }}
                 animate={{
@@ -50,7 +50,7 @@ export const HoverEffect = ({
               />
             )}
           </AnimatePresence>
-          <div className="rounded-2xl h-full w-full p-4 overflow-hidden bg-background-secondary border border-transparent dark:border-white/[0.2] group-hover:border-slate-700 relative z-20 transition-colors">
+          <div className="rounded-2xl h-full w-full p-4 overflow-hidden bg-background-secondary border border-white/10 group-hover:border-white/20 relative z-20 transition-colors duration-300">
             <div className="relative z-50">
               <div className="p-4">
                 <h4 className="text-zinc-100 font-bold tracking-wide mt-4">
@@ -60,8 +60,12 @@ export const HoverEffect = ({
                   {item.description}
                 </p>
                 {item.tech && (
-                  <div className="flex flex-wrap gap-2 mt-8">
-                    {item.tech.map(t => <span key={t} className="text-xs font-mono text-zinc-500 bg-black/40 px-2 py-1 rounded">{t}</span>)}
+                  <div className="flex flex-wrap gap-2 mt-6">
+                    {item.tech.map((t) => (
+                      <span key={t} className="text-[10px] font-mono text-zinc-500 bg-white/5 px-2 py-0.5 rounded border border-white/5">
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 )}
               </div>

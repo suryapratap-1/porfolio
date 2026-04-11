@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { cn } from "../../utils/cn";
@@ -37,7 +37,7 @@ export const SparklesCore = (props: ParticlesProps) => {
     });
   }, []);
 
-  const particlesLoaded = async (container?: Container) => {
+  const particlesLoaded = async (_container?: Container) => {
     // optional loaded handler
   };
 
